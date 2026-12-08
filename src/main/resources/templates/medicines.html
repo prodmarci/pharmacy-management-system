@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pharmacy Inventory</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="container mt-5">
+    <h2>Pharmacy Medicine Inventory</h2>
+    <table class="table table-striped table-bordered mt-3">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price ($)</th>
+                <th>Stock Quantity</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="medicine : ${medicines}">
+                <td th:text="${medicine.id}">1</td>
+                <td th:text="${medicine.name}">Sample Medicine</td>
+                <td th:text="${medicine.category}">General</td>
+                <td th:text="${medicine.price}">0.00</td>
+                <td th:text="${medicine.quantity}">0</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
