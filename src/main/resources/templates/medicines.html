@@ -6,7 +6,10 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
 </head>
 <body class="container mt-5">
-    <h2>Pharmacy Medicine Inventory</h2>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Pharmacy Medicine Inventory</h2>
+        <a th:href="@{/medicines/new}" class="btn btn-success">+ Add New Medicine</a>
+    </div>
     <table class="table table-striped table-bordered mt-3">
         <thead class="table-dark">
             <tr>
@@ -15,6 +18,7 @@
                 <th>Category</th>
                 <th>Price ($)</th>
                 <th>Stock Quantity</th>
+                <th>Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -22,10 +26,23 @@
                 <td th:text="${medicine.id}">1</td>
                 <td th:text="${medicine.name}">Sample Medicine</td>
                 <td th:text="${medicine.category}">General</td>
-                <td th:text="${medicine.price}">0.00</td>
+                <td th:text="${#numbers.formatDecimal(medicine.price, 1, 2)}">0.00</td>
                 <td th:text="${medicine.quantity}">0</td>
+                <td>
+                    <a th:href="@{/medicines/edit/{id}(id=${medicine.id})}"
+                       class="btn btn-sm btn-warning">Edit</a>
+                    <a th:href="@{/medicines/delete/{id}(id=${medicine.id})}"
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Are you sure you want to delete this medicine?');">Delete</a>
+                </td>
             </tr>
         </tbody>
     </table>
+    <footer class="text-center mt-5 py-3 text-muted border-top">
+        <p>Pharmacy Management System &copy; 2026 prodmarci.</p>
+        <p>Licensed under <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank">GNU AGPLv3</a>.
+            Source code available on <a href="https://github.com/prodmarci/pharmacy-management-system" target="_blank">GitHub</a>.
+        </p>
+    </footer>
 </body>
 </html>
