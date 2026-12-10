@@ -3,8 +3,6 @@ package io.github.prodmarci.pharmacy.controller;
 import io.github.prodmarci.pharmacy.model.Medicine;
 import io.github.prodmarci.pharmacy.repository.MedicineRepository;
 import jakarta.validation.Valid;
-import org.springframework.boot.CommandLineRunner;
-import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -18,18 +16,6 @@ public class MedicineController {
 
     public MedicineController(MedicineRepository medicineRepository) {
         this.medicineRepository = medicineRepository;
-    }
-
-    // Pre-populate with dummy items on startup
-    @Bean
-    public CommandLineRunner initDatabase() {
-        return args -> {
-            if (medicineRepository.count() == 0) {
-                medicineRepository.save(new Medicine("Paracetamol 500mg", "Pain Relief", 4.99, 150));
-                medicineRepository.save(new Medicine("Amoxicillin 250mg", "Antibiotic", 12.50, 45));
-                medicineRepository.save(new Medicine("Ibuprofen 400mg", "Anti-inflammatory", 6.25, 80));
-            }
-        };
     }
 
     // READ (List all medicines)

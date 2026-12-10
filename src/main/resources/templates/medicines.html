@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="en">
 <head>
     <meta charset="UTF-8">
     <title>Pharmacy Inventory</title>
@@ -7,8 +9,21 @@
 </head>
 <body class="container mt-5">
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2>Pharmacy Medicine Inventory</h2>
-        <a th:href="@{/medicines/new}" class="btn btn-success">+ Add New Medicine</a>
+        <h2>Pharmacy Inventory</h2>
+
+        <div class="d-flex align-items-center gap-2">
+            <span class="text-muted me-2">
+                Signed in as <strong sec:authentication="name">user</strong>
+            </span>
+
+            <a sec:authorize="hasRole('ADMIN')"
+               th:href="@{/medicines/new}"
+               class="btn btn-primary">+ Add New Medicine</a>
+
+            <form th:action="@{/logout}" method="post" class="m-0">
+                <button type="submit" class="btn btn-outline-danger">Logout</button>
+            </form>
+        </div>
     </div>
     <table class="table table-striped table-bordered mt-3">
         <thead class="table-dark">
@@ -18,7 +33,7 @@
                 <th>Category</th>
                 <th>Price ($)</th>
                 <th>Stock Quantity</th>
-                <th>Actions</th>
+                <th sec:authorize="hasRole('ADMIN')">Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -28,7 +43,7 @@
                 <td th:text="${medicine.category}">General</td>
                 <td th:text="${#numbers.formatDecimal(medicine.price, 1, 2)}">0.00</td>
                 <td th:text="${medicine.quantity}">0</td>
-                <td>
+                <td sec:authorize="hasRole('ADMIN')">
                     <a th:href="@{/medicines/edit/{id}(id=${medicine.id})}"
                        class="btn btn-sm btn-warning">Edit</a>
                     <a th:href="@{/medicines/delete/{id}(id=${medicine.id})}"
