@@ -8,56 +8,78 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
 </head>
 <body class="container mt-5">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2>Pharmacy Inventory</h2>
+<div class="d-flex justify-content-between align-items-center pb-2 mb-3 border-bottom">
+    <h2 class="m-0">Pharmacy Inventory</h2>
 
-        <div class="d-flex align-items-center gap-2">
-            <span class="text-muted me-2">
-                Signed in as <strong sec:authentication="name">user</strong>
-            </span>
+    <div class="d-flex align-items-center gap-3">
+        <span class="text-muted">
+            Signed in as <strong sec:authentication="name">user</strong>
+        </span>
 
-            <a sec:authorize="hasRole('ADMIN')"
-               th:href="@{/medicines/new}"
-               class="btn btn-primary">+ Add New Medicine</a>
-
-            <form th:action="@{/logout}" method="post" class="m-0">
-                <button type="submit" class="btn btn-outline-danger">Logout</button>
-            </form>
-        </div>
+        <form th:action="@{/logout}" method="post" class="m-0">
+            <button type="submit" class="btn btn-sm btn-outline-danger">Log out</button>
+        </form>
     </div>
-    <table class="table table-striped table-bordered mt-3">
-        <thead class="table-dark">
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Category</th>
-                <th>Price ($)</th>
-                <th>Stock Quantity</th>
-                <th sec:authorize="hasRole('ADMIN')">Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr th:each="medicine : ${medicines}">
-                <td th:text="${medicine.id}">1</td>
-                <td th:text="${medicine.name}">Sample Medicine</td>
-                <td th:text="${medicine.category}">General</td>
-                <td th:text="${#numbers.formatDecimal(medicine.price, 1, 2)}">0.00</td>
-                <td th:text="${medicine.quantity}">0</td>
-                <td sec:authorize="hasRole('ADMIN')">
-                    <a th:href="@{/medicines/edit/{id}(id=${medicine.id})}"
-                       class="btn btn-sm btn-warning">Edit</a>
-                    <a th:href="@{/medicines/delete/{id}(id=${medicine.id})}"
-                       class="btn btn-sm btn-danger"
-                       onclick="return confirm('Are you sure you want to delete this medicine?');">Delete</a>
-                </td>
-            </tr>
-        </tbody>
-    </table>
-    <footer class="text-center mt-5 py-3 text-muted border-top">
-        <p>Pharmacy Management System &copy; 2026 prodmarci.</p>
-        <p>Licensed under <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank">GNU AGPLv3</a>.
-            Source code available on <a href="https://github.com/prodmarci/pharmacy-management-system" target="_blank">GitHub</a>.
-        </p>
-    </footer>
+</div>
+
+<div class="d-flex gap-2 mb-3">
+    <a sec:authorize="hasRole('ADMIN')"
+       th:href="@{/medicines/new}"
+       class="btn btn-success">+ Add New Medicine</a>
+    <a th:href="@{/cart}" class="ms-auto btn btn-outline-primary">Cart</a>
+    <a th:href="@{/orders}" class="btn btn-outline-secondary">My Orders</a>
+</div>
+<table class="table table-striped table-bordered mt-3">
+    <thead class="table-dark">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Price ($)</th>
+        <th>Stock Quantity</th>
+        <th>Order</th>
+        <th sec:authorize="hasRole('ADMIN')">Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="medicine : ${medicines}">
+        <td th:text="${medicine.id}">1</td>
+        <td th:text="${medicine.name}">Sample Medicine</td>
+        <td th:text="${medicine.category}">General</td>
+        <td th:text="${#numbers.formatDecimal(medicine.price, 1, 2)}">0.00</td>
+        <td th:text="${medicine.quantity}">0</td>
+        <td>
+            <form th:if="${medicine.quantity > 0}"
+                  th:action="@{/cart/add/{id}(id=${medicine.id})}"
+                  method="post"
+                  class="d-flex gap-1">
+                <input type="number" name="quantity" value="1" min="1"
+                       th:max="${medicine.quantity}"
+                       class="form-control form-control-sm" style="width: 70px;">
+                <button type="submit" class="btn btn-sm btn-success">Add</button>
+            </form>
+
+            <span th:if="${medicine.quantity == 0}"
+                  class="badge rounded-pill bg-secondary-subtle text-secondary border border-secondary-subtle px-3 py-2 fw-semibold">
+                        Out of stock
+                    </span>
+        </td>
+
+        <td sec:authorize="hasRole('ADMIN')">
+            <a th:href="@{/medicines/edit/{id}(id=${medicine.id})}"
+               class="btn btn-sm btn-warning">Edit</a>
+            <a th:href="@{/medicines/delete/{id}(id=${medicine.id})}"
+               class="btn btn-sm btn-danger"
+               onclick="return confirm('Are you sure you want to delete this medicine?');">Delete</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+<footer class="text-center mt-5 py-3 text-muted border-top">
+    <p>Pharmacy Management System &copy; 2026 prodmarci.</p>
+    <p>Licensed under <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank">GNU AGPLv3</a>.
+        Source code available on <a href="https://github.com/prodmarci/pharmacy-management-system" target="_blank">GitHub</a>.
+    </p>
+</footer>
 </body>
 </html>
